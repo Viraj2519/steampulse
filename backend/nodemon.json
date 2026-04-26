@@ -1,0 +1,9 @@
+{
+  "watch": ["src", "../database"],
+  "ext": "ts,json",
+  "ignore": ["src/**/*.spec.ts"],
+  "exec": "ts-node --transpile-only --project tsconfig.json -r dotenv/config src/index.ts",
+  "env": {
+    "NODE_PATH": "./node_modules"
+  }
+}

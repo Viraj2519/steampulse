@@ -1,0 +1,14 @@
+.env
+.env.local
+.env.*.local
+node_modules/
+dist/
+build/
+backend/generated/
+*.tsbuildinfo
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.log
+.DS_Store

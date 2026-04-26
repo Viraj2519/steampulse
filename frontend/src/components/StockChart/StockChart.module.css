@@ -1,0 +1,155 @@
+.panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+
+.ticker {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+}
+
+.cacheTag {
+  margin-left: 8px;
+  font-size: 0.7rem;
+  background: rgba(79, 142, 247, 0.15);
+  color: var(--accent-blue);
+  padding: 2px 7px;
+  border-radius: 10px;
+  vertical-align: middle;
+}
+
+.rangeGroup {
+  display: flex;
+  gap: 4px;
+}
+
+.rangeBtn {
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  min-height: 30px;
+}
+
+.rangeBtn:hover {
+  background: rgba(79, 142, 247, 0.08);
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.rangeBtnActive {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #fff;
+}
+
+.chartWrap {
+  margin-bottom: 16px;
+}
+
+.metrics {
+  display: flex;
+  gap: 0;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.metric {
+  flex: 1;
+  min-width: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 16px 0 0;
+}
+
+.metricLabel {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.metricValue {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.metricSub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Delta / RSI colours */
+.positive {
+  color: var(--accent-green);
+}
+
+.negative {
+  color: var(--accent-red);
+}
+
+.neutral {
+  color: var(--text-secondary);
+}
+
+.overbought {
+  color: var(--accent-red);
+}
+
+.oversold {
+  color: var(--accent-green);
+}
+
+/* Rate limit / error card */
+.unavailable {
+  padding: 32px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.unavailableTitle {
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+@media (max-width: 375px) {
+  .panel {
+    padding: 16px;
+  }
+
+  .metrics {
+    gap: 12px;
+  }
+
+  .metric {
+    min-width: 70px;
+    padding-right: 8px;
+  }
+
+  .rangeBtn {
+    padding: 4px 8px;
+    font-size: 0.78rem;
+  }
+}

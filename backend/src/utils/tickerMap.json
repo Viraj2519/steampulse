@@ -1,0 +1,106 @@
+[
+  { "steamName": "Electronic Arts",        "name": "Electronic Arts",        "ticker": "EA",         "exchange": "NASDAQ",           "isPrivate": false },
+  { "steamName": "EA Sports",              "name": "Electronic Arts",        "ticker": "EA",         "exchange": "NASDAQ",           "isPrivate": false },
+  { "steamName": "BioWare",               "name": "Electronic Arts",        "ticker": "EA",         "exchange": "NASDAQ",           "isPrivate": false },
+  { "steamName": "Respawn Entertainment", "name": "Electronic Arts",        "ticker": "EA",         "exchange": "NASDAQ",           "isPrivate": false },
+  { "steamName": "DICE",                  "name": "Electronic Arts",        "ticker": "EA",         "exchange": "NASDAQ",           "isPrivate": false },
+  { "steamName": "Maxis",                 "name": "Electronic Arts",        "ticker": "EA",         "exchange": "NASDAQ",           "isPrivate": false },
+  { "steamName": "Criterion Games",       "name": "Electronic Arts",        "ticker": "EA",         "exchange": "NASDAQ",           "isPrivate": false },
+
+  { "steamName": "Take-Two Interactive",  "name": "Take-Two Interactive",   "ticker": "TTWO",       "exchange": "NASDAQ",           "isPrivate": false },
+  { "steamName": "Rockstar Games",        "name": "Take-Two Interactive",   "ticker": "TTWO",       "exchange": "NASDAQ",           "isPrivate": false },
+  { "steamName": "2K",                    "name": "Take-Two Interactive",   "ticker": "TTWO",       "exchange": "NASDAQ",           "isPrivate": false },
+  { "steamName": "2K Games",             "name": "Take-Two Interactive",   "ticker": "TTWO",       "exchange": "NASDAQ",           "isPrivate": false },
+  { "steamName": "Firaxis Games",         "name": "Take-Two Interactive",   "ticker": "TTWO",       "exchange": "NASDAQ",           "isPrivate": false },
+  { "steamName": "Hangar 13",             "name": "Take-Two Interactive",   "ticker": "TTWO",       "exchange": "NASDAQ",           "isPrivate": false },
+  { "steamName": "Visual Concepts",       "name": "Take-Two Interactive",   "ticker": "TTWO",       "exchange": "NASDAQ",           "isPrivate": false },
+
+  { "steamName": "Xbox Game Studios",     "name": "Microsoft",              "ticker": "MSFT",       "exchange": "NASDAQ",           "isPrivate": false },
+  { "steamName": "Bethesda Softworks",    "name": "Microsoft",              "ticker": "MSFT",       "exchange": "NASDAQ",           "isPrivate": false },
+  { "steamName": "Activision",            "name": "Microsoft",              "ticker": "MSFT",       "exchange": "NASDAQ",           "isPrivate": false },
+  { "steamName": "Blizzard Entertainment","name": "Microsoft",              "ticker": "MSFT",       "exchange": "NASDAQ",           "isPrivate": false },
+  { "steamName": "id Software",           "name": "Microsoft",              "ticker": "MSFT",       "exchange": "NASDAQ",           "isPrivate": false },
+  { "steamName": "Arkane Studios",        "name": "Microsoft",              "ticker": "MSFT",       "exchange": "NASDAQ",           "isPrivate": false },
+  { "steamName": "Obsidian Entertainment","name": "Microsoft",              "ticker": "MSFT",       "exchange": "NASDAQ",           "isPrivate": false },
+  { "steamName": "Double Fine Productions","name": "Microsoft",             "ticker": "MSFT",       "exchange": "NASDAQ",           "isPrivate": false },
+  { "steamName": "Ninja Theory",          "name": "Microsoft",              "ticker": "MSFT",       "exchange": "NASDAQ",           "isPrivate": false },
+  { "steamName": "inXile Entertainment",  "name": "Microsoft",              "ticker": "MSFT",       "exchange": "NASDAQ",           "isPrivate": false },
+  { "steamName": "Rare",                  "name": "Microsoft",              "ticker": "MSFT",       "exchange": "NASDAQ",           "isPrivate": false },
+
+  { "steamName": "PlayStation PC LLC",    "name": "Sony",                   "ticker": "SONY",       "exchange": "NYSE",             "isPrivate": false },
+  { "steamName": "Sony Interactive Entertainment", "name": "Sony",          "ticker": "SONY",       "exchange": "NYSE",             "isPrivate": false },
+  { "steamName": "Insomniac Games",       "name": "Sony",                   "ticker": "SONY",       "exchange": "NYSE",             "isPrivate": false },
+  { "steamName": "Naughty Dog",           "name": "Sony",                   "ticker": "SONY",       "exchange": "NYSE",             "isPrivate": false },
+  { "steamName": "Guerrilla Games",       "name": "Sony",                   "ticker": "SONY",       "exchange": "NYSE",             "isPrivate": false },
+  { "steamName": "Bungie",                "name": "Sony",                   "ticker": "SONY",       "exchange": "NYSE",             "isPrivate": false },
+  { "steamName": "Bend Studio",           "name": "Sony",                   "ticker": "SONY",       "exchange": "NYSE",             "isPrivate": false },
+  { "steamName": "Santa Monica Studio",   "name": "Sony",                   "ticker": "SONY",       "exchange": "NYSE",             "isPrivate": false },
+
+  { "steamName": "SEGA",                  "name": "Sega Sammy",             "ticker": "SGAMY",      "exchange": "OTC",              "isPrivate": false },
+  { "steamName": "Atlus",                 "name": "Sega Sammy",             "ticker": "SGAMY",      "exchange": "OTC",              "isPrivate": false },
+  { "steamName": "Two Point Studios",     "name": "Sega Sammy",             "ticker": "SGAMY",      "exchange": "OTC",              "isPrivate": false },
+  { "steamName": "Sports Interactive",    "name": "Sega Sammy",             "ticker": "SGAMY",      "exchange": "OTC",              "isPrivate": false },
+  { "steamName": "Amplitude Studios",     "name": "Sega Sammy",             "ticker": "SGAMY",      "exchange": "OTC",              "isPrivate": false },
+
+  { "steamName": "Capcom",               "name": "Capcom",                 "ticker": "CCOEY",      "exchange": "OTC",              "isPrivate": false },
+  { "steamName": "CAPCOM Co., Ltd.",     "name": "Capcom",                 "ticker": "CCOEY",      "exchange": "OTC",              "isPrivate": false },
+
+  { "steamName": "Konami",               "name": "Konami",                 "ticker": "KNMCY",      "exchange": "OTC",              "isPrivate": false },
+  { "steamName": "Konami Digital Entertainment", "name": "Konami",         "ticker": "KNMCY",      "exchange": "OTC",              "isPrivate": false },
+
+  { "steamName": "Square Enix",          "name": "Square Enix",            "ticker": "SQNNY",      "exchange": "OTC",              "isPrivate": false },
+  { "steamName": "Eidos-Montréal",       "name": "Square Enix",            "ticker": "SQNNY",      "exchange": "OTC",              "isPrivate": false },
+  { "steamName": "Crystal Dynamics",     "name": "Square Enix",            "ticker": "SQNNY",      "exchange": "OTC",              "isPrivate": false },
+
+  { "steamName": "Bandai Namco Entertainment", "name": "Bandai Namco",     "ticker": "NCBDF",      "exchange": "OTC",              "isPrivate": false },
+  { "steamName": "BANDAI NAMCO Entertainment", "name": "Bandai Namco",     "ticker": "NCBDF",      "exchange": "OTC",              "isPrivate": false },
+  { "steamName": "FromSoftware",         "name": "Bandai Namco",           "ticker": "NCBDF",      "exchange": "OTC",              "isPrivate": false },
+
+  { "steamName": "NetEase Games",        "name": "NetEase",                "ticker": "NTES",       "exchange": "NASDAQ",           "isPrivate": false },
+  { "steamName": "NetEase",              "name": "NetEase",                "ticker": "NTES",       "exchange": "NASDAQ",           "isPrivate": false },
+
+  { "steamName": "Tencent Games",        "name": "Tencent",                "ticker": "TCEHY",      "exchange": "OTC",              "isPrivate": false },
+  { "steamName": "Level Infinite",       "name": "Tencent",                "ticker": "TCEHY",      "exchange": "OTC",              "isPrivate": false },
+  { "steamName": "TiMi Studio Group",    "name": "Tencent",                "ticker": "TCEHY",      "exchange": "OTC",              "isPrivate": false },
+
+  { "steamName": "CD PROJEKT RED",       "name": "CD Projekt",             "ticker": "OTGLY",      "exchange": "OTC",              "isPrivate": false },
+  { "steamName": "CD Projekt Red",       "name": "CD Projekt",             "ticker": "OTGLY",      "exchange": "OTC",              "isPrivate": false },
+
+  { "steamName": "Nintendo",             "name": "Nintendo",               "ticker": "NTDOY",      "exchange": "OTC",              "isPrivate": false },
+  { "steamName": "HAL Laboratory",       "name": "Nintendo",               "ticker": "NTDOY",      "exchange": "OTC",              "isPrivate": false },
+  { "steamName": "Retro Studios",        "name": "Nintendo",               "ticker": "NTDOY",      "exchange": "OTC",              "isPrivate": false },
+
+  { "steamName": "Ubisoft",              "name": "Ubisoft",                "ticker": "UBI.PA",     "exchange": "Euronext Paris",   "isPrivate": false },
+  { "steamName": "Ubisoft Montreal",     "name": "Ubisoft",                "ticker": "UBI.PA",     "exchange": "Euronext Paris",   "isPrivate": false },
+  { "steamName": "Ubisoft Paris",        "name": "Ubisoft",                "ticker": "UBI.PA",     "exchange": "Euronext Paris",   "isPrivate": false },
+
+  { "steamName": "Paradox Interactive",  "name": "Paradox Interactive",    "ticker": "PDX.ST",     "exchange": "Nasdaq Stockholm", "isPrivate": false },
+  { "steamName": "Paradox Development Studio", "name": "Paradox Interactive", "ticker": "PDX.ST", "exchange": "Nasdaq Stockholm", "isPrivate": false },
+
+  { "steamName": "THQ Nordic",           "name": "Embracer Group",         "ticker": "EMBRAC-B.ST","exchange": "Nasdaq Stockholm", "isPrivate": false },
+  { "steamName": "Deep Silver",          "name": "Embracer Group",         "ticker": "EMBRAC-B.ST","exchange": "Nasdaq Stockholm", "isPrivate": false },
+  { "steamName": "Coffee Stain Publishing","name": "Embracer Group",       "ticker": "EMBRAC-B.ST","exchange": "Nasdaq Stockholm", "isPrivate": false },
+  { "steamName": "Gearbox Publishing",   "name": "Embracer Group",         "ticker": "EMBRAC-B.ST","exchange": "Nasdaq Stockholm", "isPrivate": false },
+  { "steamName": "Saber Interactive",    "name": "Embracer Group",         "ticker": "EMBRAC-B.ST","exchange": "Nasdaq Stockholm", "isPrivate": false },
+  { "steamName": "Aspyr",               "name": "Embracer Group",         "ticker": "EMBRAC-B.ST","exchange": "Nasdaq Stockholm", "isPrivate": false },
+
+  { "steamName": "Focus Entertainment",  "name": "Focus Entertainment",    "ticker": "FOCUS.PA",   "exchange": "Euronext",         "isPrivate": false },
+  { "steamName": "Focus Home Interactive","name": "Focus Entertainment",   "ticker": "FOCUS.PA",   "exchange": "Euronext",         "isPrivate": false },
+
+  { "steamName": "Remedy Entertainment", "name": "Remedy Entertainment",   "ticker": "REMEDY.HE",  "exchange": "Nasdaq Helsinki",  "isPrivate": false },
+
+  { "steamName": "Valve",               "name": "Valve",                  "ticker": null,         "exchange": null,               "isPrivate": true },
+  { "steamName": "Hello Games",         "name": "Hello Games",            "ticker": null,         "exchange": null,               "isPrivate": true },
+  { "steamName": "Behaviour Interactive","name": "Behaviour Interactive",  "ticker": null,         "exchange": null,               "isPrivate": true },
+  { "steamName": "Larian Studios",      "name": "Larian Studios",         "ticker": null,         "exchange": null,               "isPrivate": true },
+  { "steamName": "Devolver Digital",    "name": "Devolver Digital",       "ticker": null,         "exchange": null,               "isPrivate": true },
+  { "steamName": "Annapurna Interactive","name": "Annapurna Interactive",  "ticker": null,         "exchange": null,               "isPrivate": true },
+  { "steamName": "Raw Fury",            "name": "Raw Fury",               "ticker": null,         "exchange": null,               "isPrivate": true },
+  { "steamName": "Team17",              "name": "Team17",                 "ticker": null,         "exchange": null,               "isPrivate": true },
+  { "steamName": "11 bit studios",      "name": "11 bit studios",         "ticker": null,         "exchange": null,               "isPrivate": true },
+  { "steamName": "Supergiant Games",    "name": "Supergiant Games",       "ticker": null,         "exchange": null,               "isPrivate": true },
+  { "steamName": "Motion Twin",         "name": "Motion Twin",            "ticker": null,         "exchange": null,               "isPrivate": true },
+  { "steamName": "The Game Kitchen",    "name": "The Game Kitchen",       "ticker": null,         "exchange": null,               "isPrivate": true },
+  { "steamName": "Warhorse Studios",    "name": "Warhorse Studios",       "ticker": null,         "exchange": null,               "isPrivate": true },
+  { "steamName": "CD Projekt",          "name": "CD Projekt",             "ticker": "OTGLY",      "exchange": "OTC",              "isPrivate": false }
+]

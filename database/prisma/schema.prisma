@@ -1,0 +1,3 @@
+// Schema has moved to backend/prisma/schema.prisma
+// Prisma 7 requires the schema to be co-located with node_modules for @prisma/client resolution.
+// The generated client still outputs to database/generated/prisma/ as per the spec.

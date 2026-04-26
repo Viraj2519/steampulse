@@ -1,0 +1,64 @@
+generator client {
+  provider     = "prisma-client-js"
+  output       = "../generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Publisher {
+  id            Int             @id @default(autoincrement())
+  name          String          @unique
+  steamName     String          @map("steam_name")
+  ticker        String?
+  exchange      String?
+  isPrivate     Boolean         @default(false) @map("is_private")
+  createdAt     DateTime        @default(now()) @map("created_at")
+  games         Game[]
+  signalHistory SignalHistory[]
+
+  @@map("publishers")
+}
+
+model SignalHistory {
+  id          Int       @id @default(autoincrement())
+  publisherId Int       @map("publisher_id")
+  signalType  String    @map("signal_type")
+  value       Float
+  metadata    Json?
+  timestamp   DateTime  @default(now())
+  publisher   Publisher @relation(fields: [publisherId], references: [id])
+
+  @@index([publisherId, signalType])
+  @@map("signal_history")
+}
+
+model Game {
+  id             Int        @id @default(autoincrement())
+  appId          Int        @unique @map("app_id")
+  name           String
+  publisherId    Int?       @map("publisher_id")
+  publisher      Publisher? @relation(fields: [publisherId], references: [id])
+  genreTags      String[]   @map("genre_tags")
+  currentPlayers Int        @default(0) @map("current_players")
+  createdAt      DateTime   @default(now()) @map("created_at")
+  updatedAt      DateTime   @updatedAt @map("updated_at")
+
+  @@map("games")
+}
+
+model StockPrice {
+  id        Int      @id @default(autoincrement())
+  ticker    String
+  date      DateTime @db.Date
+  open      Float
+  close     Float
+  volume    BigInt
+  rsi14     Float?   @map("rsi_14")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([ticker, date])
+  @@map("stock_prices")
+}
