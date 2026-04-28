@@ -1,0 +1,332 @@
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.back {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+
+.back:hover { color: var(--text-primary); border-color: var(--accent-blue); }
+
+.headerLeft {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.lbBtn {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.lbBtn:hover { color: var(--accent-blue); border-color: var(--accent-blue); }
+
+/* ── Selector ─────────────────────────── */
+
+.selectorRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.selectedChip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 12px;
+  border: 1px solid;
+  border-radius: 20px;
+  background: var(--glass-bg);
+}
+
+.chipDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.chipName {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.chipRemove {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0 2px;
+  transition: color 0.15s;
+}
+
+.chipRemove:hover { color: var(--accent-red); }
+
+.addSlot {
+  position: relative;
+}
+
+.addInput {
+  padding: 7px 12px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.87rem;
+  outline: none;
+  min-width: 220px;
+  transition: border-color 0.15s;
+}
+
+.addInput::placeholder { color: var(--text-muted); }
+.addInput:focus { border-color: var(--accent-blue); }
+
+.suggestions {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--bg-primary);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  z-index: 100;
+  overflow: hidden;
+  list-style: none;
+  box-shadow: var(--glass-shadow);
+}
+
+.suggestion {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s;
+}
+
+.suggestion:hover { background: var(--glass-bg); }
+
+.sugTicker {
+  font-size: 0.72rem;
+  color: var(--accent-blue);
+  font-family: monospace;
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 32px 0;
+}
+
+/* ── Table ─────────────────────────────── */
+
+.tableWrap {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 28px;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.metricCol {
+  padding: 11px 16px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--glass-border);
+  width: 160px;
+}
+
+.pubCol {
+  padding: 11px 16px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-bottom: 1px solid var(--glass-border);
+  text-align: center;
+}
+
+.metricRow:not(:last-child) .metricLabel,
+.metricRow:not(:last-child) .metricVal {
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.metricLabel {
+  padding: 12px 16px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.metricVal {
+  padding: 12px 16px;
+  font-size: 0.92rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.grade {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.gradeA { background: rgba(76, 175, 114, 0.15); color: var(--accent-green); }
+.gradeB { background: rgba(79, 142, 247, 0.15); color: var(--accent-blue); }
+.gradeC { background: rgba(240, 160, 48, 0.15); color: var(--accent-amber); }
+.gradeF { background: rgba(224, 92, 92, 0.15); color: var(--accent-red); }
+.gradeNone { color: var(--text-muted); }
+
+/* ── Bar chart ──────────────────────────── */
+
+.chartSection {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+.chartTitle {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.barGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.barLabel {
+  width: 160px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  text-align: right;
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.barTrack {
+  flex: 1;
+  height: 20px;
+  background: var(--glass-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: 4px;
+  min-width: 2px;
+  transition: width 0.4s ease;
+}
+
+.barValue {
+  width: 100px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+/* ── Links ──────────────────────────────── */
+
+.linkRow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pubLink {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--accent-blue);
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.pubLink:hover {
+  background: rgba(79, 142, 247, 0.1);
+  border-color: var(--accent-blue);
+}
+
+@media (max-width: 600px) {
+  .barLabel { width: 100px; }
+  .barValue { width: 70px; }
+}

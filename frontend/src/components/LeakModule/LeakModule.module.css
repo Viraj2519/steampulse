@@ -1,0 +1,323 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  cursor: default;
+  user-select: none;
+}
+
+.panelHeaderClickable {
+  cursor: pointer;
+}
+
+.panelHeaderClickable:hover {
+  background: var(--surface-hover);
+}
+
+.panelTitle {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scrapeBtn {
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  min-height: 24px;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+
+.scrapeBtn:hover:not(:disabled) {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.scrapeBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.chevron {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.chevronUp {
+  transform: rotate(180deg);
+}
+
+.panelBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Empty state */
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-align: center;
+  padding: 16px;
+}
+
+.emptyHint {
+  font-size: 0.72rem;
+  opacity: 0.7;
+}
+
+/* Leak card */
+.leak {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+}
+
+.leakTop {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.claimBadge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.claimSequel    { background: #7c3aed22; color: #9b59b6; border: 1px solid #7c3aed44; }
+.claimDlc       { background: #0284c722; color: #0ea5e9; border: 1px solid #0284c744; }
+.claimPort      { background: #d9770622; color: #f59e0b; border: 1px solid #d9770644; }
+.claimAcquisition { background: #dc262622; color: #ef4444; border: 1px solid #dc262644; }
+.claimCancellation { background: #64748b22; color: #94a3b8; border: 1px solid #64748b44; }
+.claimOther     { background: #33333322; color: var(--text-muted); border: 1px solid var(--border); }
+
+.tierBadge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.tierEsrb       { background: #16a34a22; color: #22c55e; border: 1px solid #16a34a44; }
+.tierUspto      { background: #1d4ed822; color: #60a5fa; border: 1px solid #1d4ed844; }
+.tierCourt      { background: #0891b222; color: #22d3ee; border: 1px solid #0891b244; }
+.tierDev        { background: #7c3aed22; color: #a78bfa; border: 1px solid #7c3aed44; }
+.tierJournalist { background: #d9770622; color: #fbbf24; border: 1px solid #d9770644; }
+.tierForum      { background: #64748b22; color: #94a3b8; border: 1px solid #64748b44; }
+.tierChan       { background: #33333322; color: var(--text-muted); border: 1px solid var(--border); }
+
+.confidenceBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.confidenceLabel {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.barTrack {
+  width: 60px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.barHigh  { background: #22c55e; }
+.barMid   { background: #f59e0b; }
+.barLow   { background: #ef4444; }
+
+.leakSummary {
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+.leakMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.metaDate {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.corrobBadge {
+  font-size: 0.65rem;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: #f59e0b22;
+  color: #f59e0b;
+  border: 1px solid #f59e0b44;
+  white-space: nowrap;
+}
+
+.statusActions {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.actionBtn {
+  font-size: 0.65rem;
+  padding: 2px 7px;
+  border-radius: 3px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  transition: background 0.15s, color 0.15s;
+}
+
+.actionBtnConfirm:hover { background: #16a34a33; color: #22c55e; border-color: #16a34a; }
+.actionBtnDeny:hover    { background: #dc262633; color: #ef4444; border-color: #dc2626; }
+
+/* Loading skeleton */
+.skeletonWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+.skeleton {
+  height: 72px;
+  border-radius: 6px;
+  background: var(--skeleton-base);
+  animation: shimmer 1.4s infinite;
+  background-size: 400% 100%;
+  background-image: linear-gradient(90deg, var(--skeleton-base) 0%, var(--skeleton-shine) 50%, var(--skeleton-base) 100%);
+}
+
+.scrapeResult {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  padding: 4px 0 0;
+  text-align: center;
+}
+
+/* ── Scanning pill in header ─────────────────────────── */
+.scanningPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-amber, #f0a030);
+  padding: 2px 8px 2px 6px;
+  border-radius: 20px;
+  background: rgba(240, 160, 48, 0.1);
+  border: 1px solid rgba(240, 160, 48, 0.25);
+  white-space: nowrap;
+}
+
+.scanningDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-amber, #f0a030);
+  animation: sp-pulse 1.2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+/* ── Scanning body state ─────────────────────────────── */
+.scanningState {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 12px;
+}
+
+.scanRing {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(240, 160, 48, 0.15);
+  border-top-color: var(--accent-amber, #f0a030);
+  animation: sp-spin 0.9s linear infinite;
+  flex-shrink: 0;
+}
+
+.scanText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.scanHeading {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.scanSub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}

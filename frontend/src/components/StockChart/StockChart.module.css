@@ -1,43 +1,66 @@
+/* ── Card shell ──────────────────────────────────────────────── */
 .panel {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
-  padding: 20px 24px;
+  box-shadow: var(--glass-shadow);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
 }
 
-.headerRow {
+/* ── Collapsible header (div, not button — contains nested buttons) ── */
+.panelHeader {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
-  gap: 12px;
+  gap: 8px;
+  padding: 0 14px;
+  height: 44px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--glass-border);
+  cursor: default;
+}
+
+.panelHeaderClickable {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.panelHeaderClickable:hover {
+  background: var(--glass-bg-hover);
 }
 
 .ticker {
-  font-size: 1.1rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--text-primary);
   letter-spacing: 0.5px;
+  flex-shrink: 0;
 }
 
 .cacheTag {
-  margin-left: 8px;
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   background: rgba(79, 142, 247, 0.15);
   color: var(--accent-blue);
-  padding: 2px 7px;
-  border-radius: 10px;
-  vertical-align: middle;
+  padding: 1px 6px;
+  border-radius: 8px;
+  flex-shrink: 0;
 }
+
+.spacer { flex: 1; }
 
 .rangeGroup {
   display: flex;
-  gap: 4px;
+  gap: 3px;
+  margin-right: 6px;
 }
 
 .rangeBtn {
-  padding: 4px 12px;
-  font-size: 0.82rem;
+  padding: 2px 8px;
+  font-size: 0.72rem;
   font-weight: 600;
   background: transparent;
   border: 1px solid var(--border);
@@ -45,7 +68,7 @@
   color: var(--text-secondary);
   cursor: pointer;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
-  min-height: 30px;
+  min-height: 24px;
 }
 
 .rangeBtn:hover {
@@ -60,96 +83,90 @@
   color: #fff;
 }
 
+.chevron {
+  color: var(--text-muted);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.chevronUp {
+  transform: rotate(180deg);
+}
+
+/* ── Body ────────────────────────────────────────────────────── */
+.panelBody {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .chartWrap {
-  margin-bottom: 16px;
+  flex: 1;
+  min-height: 120px;
 }
 
 .metrics {
   display: flex;
-  gap: 0;
   flex-wrap: wrap;
+  gap: 0;
   border-top: 1px solid var(--border);
-  padding-top: 16px;
+  padding-top: 10px;
+  flex-shrink: 0;
 }
 
 .metric {
   flex: 1;
-  min-width: 80px;
+  min-width: 70px;
   display: flex;
   flex-direction: column;
   gap: 3px;
-  padding: 0 16px 0 0;
+  padding: 0 12px 0 0;
 }
 
 .metricLabel {
-  font-size: 0.72rem;
+  font-size: 0.65rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text-muted);
 }
 
 .metricValue {
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .metricSub {
-  font-size: 0.78rem;
+  font-size: 0.7rem;
   color: var(--text-muted);
 }
 
 /* Delta / RSI colours */
-.positive {
-  color: var(--accent-green);
-}
-
-.negative {
-  color: var(--accent-red);
-}
-
-.neutral {
-  color: var(--text-secondary);
-}
-
-.overbought {
-  color: var(--accent-red);
-}
-
-.oversold {
-  color: var(--accent-green);
-}
+.positive { color: var(--accent-green); }
+.negative { color: var(--accent-red); }
+.neutral  { color: var(--text-secondary); }
+.overbought { color: var(--accent-red); }
+.oversold   { color: var(--accent-green); }
 
 /* Rate limit / error card */
 .unavailable {
-  padding: 32px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
   text-align: center;
   color: var(--text-muted);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
 
 .unavailableTitle {
   font-weight: 600;
   color: var(--text-secondary);
   margin-bottom: 6px;
-}
-
-@media (max-width: 375px) {
-  .panel {
-    padding: 16px;
-  }
-
-  .metrics {
-    gap: 12px;
-  }
-
-  .metric {
-    min-width: 70px;
-    padding-right: 8px;
-  }
-
-  .rangeBtn {
-    padding: 4px 8px;
-    font-size: 0.78rem;
-  }
 }

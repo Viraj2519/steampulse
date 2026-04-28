@@ -1,6 +1,8 @@
 import { GameDetails } from '../../types/game';
 import { StockData } from '../../types/stock';
 import { AnalysisReport, HealthGrade, AnalyzePayload } from '../../types/analysis';
+import { EarningsData } from '../../types/earnings';
+import { ActiveLeakSummary } from '../../types/leak';
 import { useAnalysis } from '../../hooks/useAnalysis';
 import styles from './AnalysisCard.module.css';
 
@@ -8,6 +10,10 @@ interface Props {
   game: GameDetails;
   stockData?: StockData;
   newsSentimentAvg?: number | null;
+  earningsData?: EarningsData;
+  activeLeaks?: ActiveLeakSummary[];
+  collapsed?: boolean;
+  onToggle?: () => void;
 }
 
 const GRADE_CLASS: Record<HealthGrade, string> = {
@@ -74,17 +80,17 @@ function ReportView({ report }: { report: AnalysisReport }) {
   );
 }
 
-export default function AnalysisCard({ game, stockData, newsSentimentAvg }: Props) {
+export default function AnalysisCard({ game, stockData, newsSentimentAvg, earningsData, activeLeaks, collapsed, onToggle }: Props) {
   const { mutate, data, isPending, isError, error, reset, isSuccess } = useAnalysis();
 
   function friendlyError(e: Error | null): string {
     const msg = e?.message ?? '';
-    // Surface the backend's message directly — it already has context
     if (msg && msg.length > 10) return msg;
     return 'Analysis failed. Check the backend terminal for details.';
   }
 
   function handleAnalyze() {
+    const latestVerdict = earningsData?.available ? earningsData.quarters[0]?.verdict : undefined;
     const payload: AnalyzePayload = {
       appId: game.appId,
       gameName: game.name,
@@ -97,48 +103,69 @@ export default function AnalysisCard({ game, stockData, newsSentimentAvg }: Prop
       stockDelta30d: stockData?.delta30d ?? null,
       rsi: stockData?.rsi14 ?? null,
       newsSentimentAvg: newsSentimentAvg ?? null,
+      earningsBeatMiss: latestVerdict && latestVerdict !== 'na' ? latestVerdict : null,
+      guidanceSentiment: earningsData?.available ? earningsData.guidanceSentiment : null,
+      activeLeaks: activeLeaks ?? [],
     };
     mutate(payload);
   }
 
   return (
     <section className={styles.panel} aria-label="Publisher health analysis">
-      <div className={styles.header}>
-        <h3 className={styles.title}>Publisher Health Analysis</h3>
-        {!isPending && !isError && (
-          <button
-            className={styles.analyzeBtn}
-            onClick={handleAnalyze}
+      {/* div header (not button) because it contains a nested analyzeBtn */}
+      <div
+        className={`${styles.panelHeader}${onToggle ? ` ${styles.panelHeaderClickable}` : ''}`}
+        onClick={onToggle}
+      >
+        <span className={styles.panelTitle}>Publisher Health Analysis</span>
+        <button
+          className={styles.analyzeBtn}
+          onClick={e => { e.stopPropagation(); handleAnalyze(); }}
+          disabled={isPending}
+        >
+          {isSuccess ? 'Re-analyse' : 'Analyse'}
+        </button>
+        {onToggle && (
+          <svg
+            className={`${styles.chevron} ${!collapsed ? styles.chevronUp : ''}`}
+            width="14" height="14" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" strokeWidth="2.5"
+            strokeLinecap="round" strokeLinejoin="round"
+            aria-hidden="true"
           >
-            {isSuccess ? 'Re-analyse' : 'Analyse'}
-          </button>
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
         )}
       </div>
 
-      {isPending && (
-        <div className={styles.loadingWrap} aria-label="Analysing...">
-          <div className={styles.skeleton} />
-          <div className={`${styles.skeleton} ${styles.skeletonShort}`} />
-          <div className={styles.skeleton} />
+      {!collapsed && (
+        <div className={styles.panelBody}>
+          {isPending && (
+            <div className={styles.loadingWrap} aria-label="Analysing...">
+              <div className={styles.skeleton} />
+              <div className={`${styles.skeleton} ${styles.skeletonShort}`} />
+              <div className={styles.skeleton} />
+            </div>
+          )}
+
+          {isError && !isPending && (
+            <div className={styles.errorWrap}>
+              <p className={styles.errorMsg}>{friendlyError(error)}</p>
+              <button className={styles.retryBtn} onClick={reset}>
+                Try again
+              </button>
+            </div>
+          )}
+
+          {data && !isPending && !isError && <ReportView report={data} />}
+
+          {!data && !isPending && !isError && (
+            <p className={styles.prompt}>
+              Click <strong>Analyse</strong> to generate an AI health report for{' '}
+              <strong>{game.publisher}</strong>.
+            </p>
+          )}
         </div>
-      )}
-
-      {isError && !isPending && (
-        <div className={styles.errorWrap}>
-          <p className={styles.errorMsg}>{friendlyError(error)}</p>
-          <button className={styles.retryBtn} onClick={reset}>
-            Try again
-          </button>
-        </div>
-      )}
-
-      {data && !isPending && !isError && <ReportView report={data} />}
-
-      {!data && !isPending && !isError && (
-        <p className={styles.prompt}>
-          Click <strong>Analyse</strong> to generate an AI health report for{' '}
-          <strong>{game.publisher}</strong>.
-        </p>
       )}
     </section>
   );

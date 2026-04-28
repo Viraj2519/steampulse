@@ -4,6 +4,24 @@ export interface SearchResult {
   headerImage: string;
 }
 
+export interface DlcEntry {
+  appId: number;
+  name: string;
+  publisher?: string;
+  publisherInfo?: PublisherInfo | null;
+}
+
+export interface BundleApp {
+  appId: number;
+  name: string;
+}
+
+export interface BundleEntry {
+  packageId: number;
+  name: string;
+  apps: BundleApp[];
+}
+
 export interface SteamPatch {
   id: string;
   title: string;
@@ -22,13 +40,18 @@ export interface PublisherInfo {
 export interface GameDetails {
   appId: number;
   name: string;
+  shortDesc: string;
   developer: string;
   publisher: string;
   reviewScore: number;
   reviewCount: number;
   reviewScoreDesc: string;
   patches: SteamPatch[];
+  dlc: DlcEntry[];
   playerCountDelta: number | null;
   currentPlayers: number;
   publisherInfo: PublisherInfo | null;
+  type: string;
+  parentGame: { appId: number; name: string } | null;
+  bundles: BundleEntry[];
 }

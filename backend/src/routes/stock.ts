@@ -1,5 +1,7 @@
 import { Router, Request, Response, NextFunction } from 'express';
 import { getStockData } from '../services/stockService';
+import { recordSignal } from '../services/signalService';
+import prisma from '../../../database/client';
 
 export const stockRouter = Router();
 
@@ -19,6 +21,20 @@ stockRouter.get('/:ticker', async (req: Request, res: Response, next: NextFuncti
     }
 
     const data = await getStockData(ticker.toUpperCase());
+
+    // Record RSI signal (fire-and-forget, non-blocking)
+    if (data.rsi14 != null) {
+      (async () => {
+        try {
+          const pub = await prisma.publisher.findFirst({
+            where: { ticker: ticker.toUpperCase() },
+            select: { id: true },
+          });
+          if (pub) await recordSignal(pub.id, 'rsi', data.rsi14!, { ticker: ticker.toUpperCase() });
+        } catch {}
+      })();
+    }
+
     res.json(data);
   } catch (err) {
     const e = err as Error & { code?: string };

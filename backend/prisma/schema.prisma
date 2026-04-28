@@ -18,6 +18,8 @@ model Publisher {
   createdAt     DateTime        @default(now()) @map("created_at")
   games         Game[]
   signalHistory SignalHistory[]
+  leaks         Leak[]
+  reports       PublisherReport[]
 
   @@map("publishers")
 }
@@ -62,3 +64,51 @@ model StockPrice {
   @@unique([ticker, date])
   @@map("stock_prices")
 }
+
+model Leak {
+  id               Int        @id @default(autoincrement())
+  publisherId      Int?       @map("publisher_id")
+  publisher        Publisher? @relation(fields: [publisherId], references: [id])
+  externalId       String     @unique @map("external_id")
+  claimType        String     @map("claim_type")
+  claimSpecificity Int        @map("claim_specificity")
+  summary          String
+  sourceId         String     @map("source_id")
+  sourceTier       String     @map("source_tier")
+  confidence       Float
+  corrobCount      Int        @default(1) @map("corrob_count")
+  status           String     @default("active")
+  publishedAt      DateTime   @map("published_at")
+  confirmedAt      DateTime?  @map("confirmed_at")
+  createdAt        DateTime   @default(now()) @map("created_at")
+
+  @@index([publisherId, status])
+  @@map("leaks")
+}
+
+model SourceAccuracy {
+  id          Int      @id @default(autoincrement())
+  sourceId    String   @unique @map("source_id")
+  sourceName  String   @map("source_name")
+  totalLeaks  Int      @default(0) @map("total_leaks")
+  confirmed   Int      @default(0)
+  denied      Int      @default(0)
+  accuracyPct Float    @default(0) @map("accuracy_pct")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("source_accuracy")
+}
+
+model PublisherReport {
+  id          Int        @id @default(autoincrement())
+  publisherId Int?       @map("publisher_id")
+  publisher   Publisher? @relation(fields: [publisherId], references: [id])
+  gameName    String     @map("game_name")
+  healthGrade String     @map("health_grade")
+  reportJson  Json       @map("report_json")
+  createdAt   DateTime   @default(now()) @map("created_at")
+
+  @@index([publisherId])
+  @@map("publisher_reports")
+}
+

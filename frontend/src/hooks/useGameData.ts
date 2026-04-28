@@ -25,5 +25,9 @@ export function useGameDetails(appId: number | null) {
       return data;
     },
     enabled: appId !== null,
+    retry: (failureCount, error) => {
+      if (axios.isAxiosError(error) && error.response?.status === 404) return false;
+      return failureCount < 1;
+    },
   });
 }

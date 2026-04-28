@@ -1,0 +1,193 @@
+/* ── Viewport-locked wrapper ─────────────────────────────────── */
+.page {
+  height: 100vh;
+  display: grid;
+  grid-template-rows: 48px 1fr;
+  padding: 10px;
+  gap: 10px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* ── Top bar ─────────────────────────────────────────────────── */
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.back {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.back:hover {
+  color: var(--text-primary);
+  border-color: rgba(79, 142, 247, 0.35);
+}
+
+.watchBtn {
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.watchBtn:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.watchBtnActive {
+  background: rgba(79, 142, 247, 0.12);
+  border-color: rgba(79, 142, 247, 0.4);
+  color: var(--accent-blue);
+}
+
+/* ── Two-column body ─────────────────────────────────────────── */
+.columns {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 10px;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ── Flex slots ──────────────────────────────────────────────── */
+.slot {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.slotCompact {
+  flex: 0 0 44px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Loading / error states ──────────────────────────────────── */
+.skeleton {
+  flex: 1;
+  min-height: 100px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  animation: sp-pulse 1.5s ease-in-out infinite;
+}
+
+.errorCard {
+  padding: 20px;
+  background: rgba(224, 92, 92, 0.06);
+  border: 1px solid rgba(224, 92, 92, 0.3);
+  border-radius: var(--radius-md);
+  color: var(--accent-red);
+  text-align: center;
+}
+
+.error {
+  color: var(--text-muted);
+}
+
+/* ── Dual stock label ────────────────────────────────────────── */
+.dualStockLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.dualStockBadge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(240, 160, 48, 0.15);
+  color: var(--accent-amber);
+}
+
+.dualStockName {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dualStockTicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: monospace;
+  color: var(--accent-blue);
+  background: rgba(79, 142, 247, 0.1);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+/* ── Mobile ──────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .page {
+    height: auto;
+    min-height: 100vh;
+    overflow: auto;
+    grid-template-rows: auto 1fr;
+    padding: 8px;
+  }
+
+  .columns {
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+
+  .column {
+    overflow: visible;
+  }
+
+  .slot {
+    flex: none;
+    min-height: 200px;
+  }
+
+  .slotCompact {
+    flex: none;
+    height: 44px;
+  }
+
+  .back,
+  .watchBtn {
+    padding: 10px 14px;
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

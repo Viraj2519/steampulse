@@ -1,3 +1,5 @@
+import { ActiveLeakSummary } from './leak';
+
 export type HealthGrade = 'Strong' | 'Stable' | 'Weakening' | 'Distressed';
 
 export interface AnalysisReport {
@@ -24,4 +26,7 @@ export interface AnalyzeRequest {
   stockDelta30d: number | null;
   rsi: number | null;
   newsSentimentAvg: number | null;
+  earningsBeatMiss: 'beat' | 'miss' | 'in-line' | null;
+  guidanceSentiment: number | null;
+  activeLeaks: ActiveLeakSummary[];
 }

@@ -1,0 +1,11 @@
+{
+  "name": "steampulse",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n BACK,FRONT,NLP -c cyan.bold,green.bold,magenta.bold \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\" \"cd nlp && python main.py\"",
+    "dev:no-nlp": "concurrently -n BACK,FRONT -c cyan.bold,green.bold \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

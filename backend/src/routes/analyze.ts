@@ -1,6 +1,7 @@
 import { Router, Request, Response, NextFunction } from 'express';
 import { runAnalysis } from '../services/aiService';
 import { AnalyzeRequest } from '../types/analysis';
+import prisma from '../../../database/client';
 
 export const analyzeRouter = Router();
 
@@ -26,9 +27,39 @@ analyzeRouter.post('/', async (req: Request, res: Response, next: NextFunction) 
       stockDelta30d: body.stockDelta30d ?? null,
       rsi: body.rsi ?? null,
       newsSentimentAvg: body.newsSentimentAvg ?? null,
+      earningsBeatMiss: body.earningsBeatMiss ?? null,
+      guidanceSentiment: body.guidanceSentiment ?? null,
+      activeLeaks: body.activeLeaks ?? [],
     };
 
     const report = await runAnalysis(analyzeReq);
+
+    // Persist report — keep last 5 per publisher
+    try {
+      const pub = await prisma.publisher.findFirst({ where: { name: body.publisher } });
+      await prisma.publisherReport.create({
+        data: {
+          publisherId: pub?.id ?? null,
+          gameName: body.gameName,
+          healthGrade: report.health_grade,
+          reportJson: report as object,
+        },
+      });
+      if (pub) {
+        const old = await prisma.publisherReport.findMany({
+          where: { publisherId: pub.id },
+          orderBy: { createdAt: 'desc' },
+          skip: 5,
+          select: { id: true },
+        });
+        if (old.length > 0) {
+          await prisma.publisherReport.deleteMany({ where: { id: { in: old.map(r => r.id) } } });
+        }
+      }
+    } catch {
+      // Non-fatal — report still returned to client
+    }
+
     res.json(report);
   } catch (err) {
     const e = err as Error & { code?: string; status?: number };

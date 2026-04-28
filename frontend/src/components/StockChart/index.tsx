@@ -14,11 +14,13 @@ import styles from './StockChart.module.css';
 
 interface Props {
   data: StockData;
+  collapsed?: boolean;
+  onToggle?: () => void;
 }
 
 const RANGES: RangeKey[] = ['30D', '90D', '1Y'];
 
-export default function StockChart({ data }: Props) {
+export default function StockChart({ data, collapsed, onToggle }: Props) {
   const [range, setRange] = useState<RangeKey>('30D');
 
   const chartData = filterByRange(data.prices, range).map(p => ({
@@ -36,12 +38,20 @@ export default function StockChart({ data }: Props) {
 
   return (
     <section className={styles.panel} aria-label={`Stock chart for ${data.ticker}`}>
-      <div className={styles.headerRow}>
-        <div>
-          <span className={styles.ticker}>{data.ticker}</span>
-          {data.fromCache && <span className={styles.cacheTag}>cached</span>}
-        </div>
-        <div className={styles.rangeGroup} role="group" aria-label="Chart range">
+      {/* div header (not button) because it contains nested range buttons */}
+      <div
+        className={`${styles.panelHeader}${onToggle ? ` ${styles.panelHeaderClickable}` : ''}`}
+        onClick={onToggle}
+      >
+        <span className={styles.ticker}>{data.ticker}</span>
+        {data.fromCache && <span className={styles.cacheTag}>cached</span>}
+        <span className={styles.spacer} />
+        <div
+          className={styles.rangeGroup}
+          role="group"
+          aria-label="Chart range"
+          onClick={e => e.stopPropagation()}
+        >
           {RANGES.map(r => (
             <button
               key={r}
@@ -53,81 +63,96 @@ export default function StockChart({ data }: Props) {
             </button>
           ))}
         </div>
-      </div>
-
-      <div className={styles.chartWrap}>
-        <ResponsiveContainer width="100%" height={200}>
-          <LineChart data={chartData} margin={{ top: 4, right: 8, bottom: 0, left: 0 }}>
-            <CartesianGrid stroke="rgba(255,255,255,0.06)" strokeDasharray="3 3" />
-            <XAxis
-              dataKey="date"
-              tick={{ fontSize: 11, fill: 'var(--text-muted)' }}
-              tickLine={false}
-              interval="preserveStartEnd"
-            />
-            <YAxis
-              domain={['auto', 'auto']}
-              tick={{ fontSize: 11, fill: 'var(--text-muted)' }}
-              tickLine={false}
-              axisLine={false}
-              width={60}
-              tickFormatter={v => `$${v.toFixed(0)}`}
-            />
-            <Tooltip
-              contentStyle={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 6, fontSize: 12 }}
-              labelStyle={{ color: 'var(--text-secondary)' }}
-              formatter={(value) => value != null ? [`$${Number(value).toFixed(2)}`, 'Close'] : ['—', 'Close']}
-            />
-            <Line
-              type="monotone"
-              dataKey="close"
-              stroke="var(--accent-blue)"
-              strokeWidth={2}
-              dot={false}
-              activeDot={{ r: 4 }}
-            />
-          </LineChart>
-        </ResponsiveContainer>
-      </div>
-
-      <div className={styles.metrics}>
-        <div className={styles.metric}>
-          <span className={styles.metricLabel}>Price</span>
-          <span className={`${styles.metricValue} ${priceClass}`}>
-            ${data.price.toFixed(2)}
-          </span>
-          <span className={`${styles.metricSub} ${priceClass}`}>
-            {data.change >= 0 ? '+' : ''}{data.change.toFixed(2)} ({data.changePercent >= 0 ? '+' : ''}{data.changePercent.toFixed(2)}%)
-          </span>
-        </div>
-
-        <div className={styles.metric}>
-          <span className={styles.metricLabel}>7D Delta</span>
-          <span className={`${styles.metricValue} ${d7Class}`}>
-            {data.delta7d !== null ? `${data.delta7d >= 0 ? '+' : ''}${data.delta7d}%` : '—'}
-          </span>
-        </div>
-
-        <div className={styles.metric}>
-          <span className={styles.metricLabel}>30D Delta</span>
-          <span className={`${styles.metricValue} ${d30Class}`}>
-            {data.delta30d !== null ? `${data.delta30d >= 0 ? '+' : ''}${data.delta30d}%` : '—'}
-          </span>
-        </div>
-
-        <div className={styles.metric}>
-          <span className={styles.metricLabel}>Volume</span>
-          <span className={styles.metricValue}>{formatVolume(data.volume)}</span>
-        </div>
-
-        {rsi !== null && (
-          <div className={styles.metric}>
-            <span className={styles.metricLabel}>RSI-14</span>
-            <span className={`${styles.metricValue} ${rsiColorClass}`}>{rsi.toFixed(1)}</span>
-            <span className={`${styles.metricSub} ${rsiColorClass}`}>{rsiTag}</span>
-          </div>
+        {onToggle && (
+          <svg
+            className={`${styles.chevron} ${!collapsed ? styles.chevronUp : ''}`}
+            width="14" height="14" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" strokeWidth="2.5"
+            strokeLinecap="round" strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
         )}
       </div>
+
+      {!collapsed && (
+        <div className={styles.panelBody}>
+          <div className={styles.chartWrap}>
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={chartData} margin={{ top: 4, right: 8, bottom: 0, left: 0 }}>
+                <CartesianGrid stroke="rgba(255,255,255,0.06)" strokeDasharray="3 3" />
+                <XAxis
+                  dataKey="date"
+                  tick={{ fontSize: 10, fill: 'var(--text-muted)' }}
+                  tickLine={false}
+                  interval="preserveStartEnd"
+                />
+                <YAxis
+                  domain={['auto', 'auto']}
+                  tick={{ fontSize: 10, fill: 'var(--text-muted)' }}
+                  tickLine={false}
+                  axisLine={false}
+                  width={52}
+                  tickFormatter={v => `$${v.toFixed(0)}`}
+                />
+                <Tooltip
+                  contentStyle={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 6, fontSize: 11 }}
+                  labelStyle={{ color: 'var(--text-secondary)' }}
+                  formatter={(value) => value != null ? [`$${Number(value).toFixed(2)}`, 'Close'] : ['—', 'Close']}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="close"
+                  stroke="var(--accent-blue)"
+                  strokeWidth={2}
+                  dot={false}
+                  activeDot={{ r: 4 }}
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+
+          <div className={styles.metrics}>
+            <div className={styles.metric}>
+              <span className={styles.metricLabel}>Price</span>
+              <span className={`${styles.metricValue} ${priceClass}`}>
+                ${data.price.toFixed(2)}
+              </span>
+              <span className={`${styles.metricSub} ${priceClass}`}>
+                {data.change >= 0 ? '+' : ''}{data.change.toFixed(2)} ({data.changePercent >= 0 ? '+' : ''}{data.changePercent.toFixed(2)}%)
+              </span>
+            </div>
+
+            <div className={styles.metric}>
+              <span className={styles.metricLabel}>7D Delta</span>
+              <span className={`${styles.metricValue} ${d7Class}`}>
+                {data.delta7d !== null ? `${data.delta7d >= 0 ? '+' : ''}${data.delta7d}%` : '—'}
+              </span>
+            </div>
+
+            <div className={styles.metric}>
+              <span className={styles.metricLabel}>30D Delta</span>
+              <span className={`${styles.metricValue} ${d30Class}`}>
+                {data.delta30d !== null ? `${data.delta30d >= 0 ? '+' : ''}${data.delta30d}%` : '—'}
+              </span>
+            </div>
+
+            <div className={styles.metric}>
+              <span className={styles.metricLabel}>Volume</span>
+              <span className={styles.metricValue}>{formatVolume(data.volume)}</span>
+            </div>
+
+            {rsi !== null && (
+              <div className={styles.metric}>
+                <span className={styles.metricLabel}>RSI-14</span>
+                <span className={`${styles.metricValue} ${rsiColorClass}`}>{rsi.toFixed(1)}</span>
+                <span className={`${styles.metricSub} ${rsiColorClass}`}>{rsiTag}</span>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

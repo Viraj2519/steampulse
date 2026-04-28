@@ -47,8 +47,9 @@ INPUT DATA:
 - 30-day stock price delta: ${req.stockDelta30d !== null ? `${req.stockDelta30d}%` : 'N/A (private or unavailable)'}
 - RSI-14: ${req.rsi !== null ? req.rsi : 'N/A'}
 - News sentiment avg: ${req.newsSentimentAvg !== null ? req.newsSentimentAvg.toFixed(2) : 'not yet available'} (scale: -1 very negative to +1 very positive)
-- Earnings beat/miss: not yet available
-- Active leaks: none
+- Earnings beat/miss (most recent quarter): ${req.earningsBeatMiss ?? 'not available'}
+- Earnings guidance sentiment: ${req.guidanceSentiment !== null ? req.guidanceSentiment.toFixed(2) : 'not available'} (scale: -1 deteriorating to +1 improving)
+- Active leaks: ${req.activeLeaks.length === 0 ? 'none' : req.activeLeaks.map(l => `[${l.sourceTier.toUpperCase()} ${Math.round(l.confidence * 100)}%] ${l.summary}`).join('; ')}
 
 REQUIRED OUTPUT (valid JSON, nothing else):
 {
@@ -57,7 +58,7 @@ REQUIRED OUTPUT (valid JSON, nothing else):
   "game_portfolio_summary": "which games are healthy vs declining. Max 3 sentences.",
   "sentiment_narrative": "plain English read of community sentiment. Max 3 sentences.",
   "earnings_context": "how financials fit the trajectory. Max 2 sentences.",
-  "active_leaks_summary": null,
+  "active_leaks_summary": ${req.activeLeaks.length === 0 ? 'null' : '"brief 1-sentence synthesis of active leaks"'},
   "risk_factors": ["string", "string", "string"],
   "watch_points": ["string", "string"],
   "last_updated": "${new Date().toISOString()}"
@@ -67,7 +68,7 @@ RULES:
 - health_grade must be exactly one of: Strong, Stable, Weakening, Distressed
 - risk_factors must be exactly 3 strings
 - watch_points must be 2-3 strings
-- active_leaks_summary must be null
+- active_leaks_summary must be ${req.activeLeaks.length === 0 ? 'null (no leaks)' : 'a string (leaks present above)'}
 - NEVER include: stock_signal, confidence as a stock score, anomalies, directional_probability
 - Base all language on the observable data above, not predictions`;
 }

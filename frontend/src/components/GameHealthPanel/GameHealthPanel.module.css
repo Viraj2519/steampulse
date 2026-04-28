@@ -1,177 +1,358 @@
+/* ── Card shell ──────────────────────────────────────────────── */
 .panel {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
-  padding: 28px;
-}
-
-.header {
+  box-shadow: var(--glass-shadow);
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 24px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
 }
 
-.gameName {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 4px;
-}
-
-.developer {
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-}
-
-.publisherStrip {
+/* ── Collapsible header ──────────────────────────────────────── */
+.panelHeader {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  padding: 0 14px;
+  height: 44px;
   flex-shrink: 0;
-  flex-wrap: wrap;
+  border-bottom: 1px solid var(--glass-border);
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  width: 100%;
+  color: var(--text-primary);
+  cursor: default;
 }
 
-.publisherName {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
+.panelHeaderClickable {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.panelHeaderClickable:hover {
+  background: var(--glass-bg-hover);
+}
+
+.panelTitle {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .ticker {
   background: rgba(79, 142, 247, 0.15);
   color: var(--accent-blue);
-  padding: 3px 10px;
+  padding: 2px 8px;
   border-radius: 20px;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   font-weight: 600;
   font-family: monospace;
+  flex-shrink: 0;
 }
 
 .privateTag {
   background: rgba(92, 100, 120, 0.2);
   color: var(--text-muted);
-  padding: 3px 10px;
+  padding: 2px 8px;
   border-radius: 20px;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
+  flex-shrink: 0;
 }
 
+.chevron {
+  color: var(--text-muted);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.chevronUp {
+  transform: rotate(180deg);
+}
+
+/* ── Body ────────────────────────────────────────────────────── */
+.panelBody {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Info strip ──────────────────────────────────────────────── */
+.infoStrip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.developer {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.publisherStrip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.publisherName {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ── Metrics grid ────────────────────────────────────────────── */
 .metrics {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 16px;
-  margin-bottom: 28px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
 }
 
 .metric {
-  background: var(--bg-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: var(--radius-md);
-  padding: 16px;
+  padding: 10px 12px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .metricLabel {
-  font-size: 0.72rem;
+  font-size: 0.65rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text-muted);
 }
 
 .metricValue {
-  font-size: 1.3rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .metricSub {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: var(--text-secondary);
 }
 
-.deltaPositive {
-  color: var(--accent-green) !important;
-}
-
-.deltaNegative {
-  color: var(--accent-red) !important;
-}
-
+.deltaPositive { color: var(--accent-green) !important; }
+.deltaNegative { color: var(--accent-red) !important; }
 .deltaNeutral {
   color: var(--text-secondary) !important;
   font-size: 0.85rem !important;
   font-weight: 500 !important;
 }
 
+/* ── Patches ─────────────────────────────────────────────────── */
 .patches {
   border-top: 1px solid var(--border);
-  padding-top: 20px;
+  padding-top: 8px;
 }
 
 .patchesTitle {
-  font-size: 0.78rem;
+  font-size: 0.65rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text-muted);
-  margin-bottom: 12px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .patchList {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 7px;
 }
 
 .patchItem {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 16px;
+  gap: 12px;
 }
 
 .patchLink {
   color: var(--accent-blue);
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: 0.82rem;
   flex: 1;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.patchLink:hover {
-  text-decoration: underline;
-}
+.patchLink:hover { text-decoration: underline; }
 
 .patchDate {
-  font-size: 0.78rem;
+  font-size: 0.7rem;
   color: var(--text-muted);
   flex-shrink: 0;
 }
 
 .noPatches {
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.82rem;
   font-style: italic;
 }
 
-@media (max-width: 375px) {
-  .panel {
-    padding: 18px;
-  }
+/* ── Short description ───────────────────────────────────────── */
+.shortDesc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
 
-  .header {
-    flex-direction: column;
-  }
+/* ── DLC section ─────────────────────────────────────────────── */
+.dlcSection {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
 
-  .metrics {
-    grid-template-columns: 1fr 1fr;
-  }
+.dlcCount {
+  background: rgba(79, 142, 247, 0.15);
+  color: var(--accent-blue);
+  border-radius: 20px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 7px;
+}
 
-  .gameName {
-    font-size: 1.2rem;
-  }
+.dlcList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dlcItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 10px;
+  position: relative;
+}
+
+.dlcItem::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--text-muted);
+}
+
+.dlcLink {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.80rem;
+  cursor: pointer;
+  transition: color 0.15s;
+  text-align: left;
+}
+
+.dlcLink:hover { color: var(--accent-blue); text-decoration: underline; }
+
+.dlcTicker {
+  font-size: 0.62rem;
+  font-weight: 600;
+  font-family: monospace;
+  color: var(--accent-amber, #f0a030);
+  background: rgba(240, 160, 48, 0.12);
+  border: 1px solid rgba(240, 160, 48, 0.25);
+  border-radius: 3px;
+  padding: 1px 5px;
+  flex-shrink: 0;
+}
+
+/* ── Parent game banner (DLC pages) ──────────────────────────── */
+.parentBanner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: var(--radius-md);
+  background: rgba(79, 142, 247, 0.07);
+  border: 1px solid rgba(79, 142, 247, 0.18);
+}
+
+.parentLabel {
+  font-size: 0.70rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.parentLink {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+  cursor: pointer;
+  text-align: left;
+}
+
+.parentLink:hover { text-decoration: underline; }
+
+/* ── Bundle / collection section ─────────────────────────────── */
+.bundleSection {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+.bundleList {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bundleItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.bundleName {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bundleApps {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
 }

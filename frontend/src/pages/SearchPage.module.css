@@ -1,31 +1,118 @@
+/* ── Viewport-locked page ─────────────────────────────────────── */
 .page {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 48px 24px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
-.header {
+/* ── Hero ─────────────────────────────────────────────────────── */
+.heroHeader {
   text-align: center;
-  margin-bottom: 40px;
+  padding: 18px 24px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
-.logo {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: var(--accent-blue);
-  letter-spacing: -0.5px;
+/* ── Icon rings ───────────────────────────────────────────────── */
+
+/* Keyframes defined locally so CSS modules scopes them correctly */
+@keyframes iconSpinCW {
+  to { transform: rotate(360deg); }
+}
+@keyframes iconSpinCCW {
+  to { transform: rotate(-360deg); }
+}
+
+.iconWrap {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 22px rgba(79, 142, 247, 0.60));
+}
+
+.ringOuter {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(79, 142, 247, 0.45);
+  animation: iconSpinCW 14s linear infinite;
+}
+
+.ringMiddle {
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  border: 1px dashed rgba(79, 142, 247, 0.28);
+  animation: iconSpinCCW 9s linear infinite;
+}
+
+.heroLogo {
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, #7eb4fb 0%, #4f8ef7 45%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .tagline {
   color: var(--text-secondary);
-  margin-top: 8px;
-  font-size: 1rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.01em;
 }
 
+/* ── BI Nav ────────────────────────────────────────────────────── */
+.biNav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 24px 4px;
+  flex-shrink: 0;
+}
+
+.biNavBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.biNavBtn:hover {
+  color: var(--accent-blue);
+  border-color: rgba(79, 142, 247, 0.4);
+  background: rgba(79, 142, 247, 0.06);
+}
+
+.biNavIcon {
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+/* ── Search ───────────────────────────────────────────────────── */
 .searchWrapper {
   position: relative;
   max-width: 600px;
-  margin: 0 auto 40px;
+  margin: 0 auto;
+  padding: 8px 24px;
+  width: 100%;
+  box-sizing: border-box;
+  flex-shrink: 0;
 }
 
 .searchBox {
@@ -34,20 +121,33 @@
   align-items: center;
 }
 
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-muted);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
 .searchInput {
   width: 100%;
-  padding: 14px 48px 14px 18px;
-  font-size: 1rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  padding: 10px 44px 10px 44px;
+  font-size: 0.92rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
   color: var(--text-primary);
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  box-shadow: var(--glass-shadow);
 }
 
 .searchInput:focus {
-  border-color: var(--accent-blue);
+  border-color: rgba(79, 142, 247, 0.5);
+  background: var(--glass-bg-hover);
+  box-shadow: 0 0 0 3px rgba(79, 142, 247, 0.1), var(--glass-shadow);
 }
 
 .searchInput::placeholder {
@@ -56,37 +156,36 @@
 
 .spinner {
   position: absolute;
-  right: 14px;
-  width: 18px;
-  height: 18px;
-  border: 2px solid var(--border);
+  right: 16px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
   border-top-color: var(--accent-blue);
   border-radius: 50%;
-  animation: spin 0.6s linear infinite;
+  animation: sp-spin 0.6s linear infinite;
   pointer-events: none;
 }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
+/* ── Dropdown ─────────────────────────────────────────────────── */
 .dropdown {
   position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  right: 0;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
+  top: calc(100% - 4px);
+  left: 24px;
+  right: 24px;
+  background: rgba(12, 16, 32, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
   list-style: none;
   z-index: 100;
-  max-height: 320px;
+  max-height: 260px;
   overflow-y: auto;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
 }
 
 .dropdown li {
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .dropdown li:last-child {
@@ -98,25 +197,25 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 14px;
+  padding: 9px 14px;
   background: none;
   border: none;
   color: var(--text-primary);
   cursor: pointer;
   text-align: left;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   transition: background 0.15s;
   min-height: 44px;
   min-width: 44px;
 }
 
 .dropdownButton:hover {
-  background: rgba(79, 142, 247, 0.08);
+  background: rgba(79, 142, 247, 0.1);
 }
 
 .gameThumb {
-  width: 48px;
-  height: 22px;
+  width: 46px;
+  height: 21px;
   object-fit: cover;
   border-radius: 3px;
   flex-shrink: 0;
@@ -128,44 +227,135 @@
   text-overflow: ellipsis;
 }
 
-.panels {
+/* ── Tab bar ──────────────────────────────────────────────────── */
+.tabBar {
   display: flex;
-  flex-direction: column;
-  gap: 20px;
+  gap: 0;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--glass-border);
+  flex-shrink: 0;
 }
 
-.skeleton {
-  height: 300px;
-  background: var(--bg-card);
-  border-radius: var(--radius-lg);
-  animation: pulse 1.5s ease-in-out infinite;
+.tabBtn {
+  padding: 0 18px;
+  height: 38px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+  margin-bottom: -1px;
 }
 
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
+.tabBtn:hover {
+  color: var(--text-secondary);
 }
 
-.errorCard {
-  padding: 24px;
-  background: var(--bg-card);
-  border: 1px solid var(--accent-red);
+.tabBtnActive {
+  color: var(--accent-blue);
+  border-bottom-color: var(--accent-blue);
+}
+
+/* ── Tab content area ─────────────────────────────────────────── */
+.tabContent {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  padding: 16px 24px 24px;
+}
+
+/* ── Section title ────────────────────────────────────────────── */
+.sectionTitle {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Trending grid ────────────────────────────────────────────── */
+.trendingGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.trendingCard {
+  position: relative;
+  aspect-ratio: 460 / 215;
   border-radius: var(--radius-md);
-  color: var(--accent-red);
-  text-align: center;
-  font-size: 0.95rem;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
-@media (max-width: 375px) {
-  .page {
-    padding: 24px 16px;
-  }
+.trendingCard:hover {
+  transform: translateY(-2px) scale(1.015);
+  border-color: rgba(79, 142, 247, 0.4);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.4);
+}
 
-  .logo {
-    font-size: 1.8rem;
-  }
+.trendingImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
 
-  .searchInput {
-    font-size: 0.95rem;
-  }
+.trendingCard:hover .trendingImg {
+  transform: scale(1.05);
+}
+
+.trendingOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 18px 10px 8px;
+  background: linear-gradient(transparent, rgba(4,6,16,0.90));
+  text-align: left;
+}
+
+.trendingName {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.trendingSkelly {
+  aspect-ratio: 460 / 215;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  animation: sp-pulse 1.5s ease-in-out infinite;
+}
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .trendingGrid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .heroLogo { font-size: 1.5rem; }
+  .trendingGrid { grid-template-columns: repeat(2, 1fr); }
+  .tabBtn { padding: 0 12px; font-size: 0.75rem; }
+}
+
+@media (max-width: 400px) {
+  .heroLogo { font-size: 1.3rem; }
+  .trendingGrid { grid-template-columns: 1fr; }
+  .searchWrapper { padding: 8px 12px; }
+  .tabContent { padding: 12px 12px 20px; }
 }

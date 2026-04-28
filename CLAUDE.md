@@ -86,11 +86,11 @@ if (missing.length > 0) { console.error('Missing env vars:', missing.join(', '))
 | 1 | Scaffold + Steam Integration | ✅ Complete |
 | 2 | Stock Chart + Alpha Vantage | ✅ Complete |
 | 3 | AI Analysis Card (Groq/Llama) | ✅ Complete |
-| 4 | RSS News + Pullpush Reddit Sentiment | ⬜ Not started |
-| 5 | Python NLP Microservice | ⬜ Not started |
-| 6 | EDGAR Earnings Integration | ⬜ Not started |
-| 7 | Leak Intelligence Module | ⬜ Not started |
-| 8 | Report UI + PDF Export + Mobile + Theme | ⬜ Not started |
+| 4 | RSS News + Pullpush Reddit Sentiment | ✅ Complete |
+| 5 | Python NLP Microservice | ✅ Complete |
+| 6 | EDGAR Earnings Integration | ✅ Complete |
+| 7 | Leak Intelligence Module | ✅ Complete |
+| 8 | Report UI + PDF Export + Mobile + Theme | ✅ Complete |
 
 ## Known Pitfalls
 
